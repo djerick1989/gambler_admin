@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
 import { useNavigate, Link, useLocation } from 'react-router-dom';
 import { authService } from '../services/api';
-import { ArrowRight, CheckCircle2, Facebook, HeartHandshake, ShieldCheck, Target, Twitter, Chrome, Smartphone, Asterisk, WalletCards } from 'lucide-react';
+import { ArrowRight, Check, Facebook, Twitter, Chrome, Smartphone } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import LanguageSwitcher from '../components/LanguageSwitcher';
+import { PublicFooter, PublicHeader } from '../components/Public/PublicShell';
+import { usePublicContent } from '../components/Public/usePublicContent';
 import LegalLinks from '../components/LegalLinks';
+import './Auth/auth.css';
 
 /**
  * Codigos que devuelve el servidor traducidos a algo que una persona pueda leer.
@@ -36,6 +38,7 @@ const SHOW_SOCIAL_SIGNUP = false;
 
 const Signup = () => {
     const { t, i18n } = useTranslation();
+    const { c } = usePublicContent();
     const location = useLocation();
     const [formData, setFormData] = useState({
         name: '',
@@ -60,6 +63,13 @@ const Signup = () => {
             navigate(location.pathname, { replace: true });
         }
     }, [location.pathname, location.state, navigate]);
+
+    // El aviso va encima del formulario; al pulsar "Crear cuenta" la persona está al final, así que
+    // lo traemos a la vista para que no parezca que el botón no hizo nada.
+    const alertaRef = React.useRef(null);
+    React.useEffect(() => {
+        if (error) alertaRef.current?.scrollIntoView({ block: 'center' });
+    }, [error]);
 
     const updateField = (field) => (event) => {
         event.currentTarget.setCustomValidity('');
@@ -120,104 +130,44 @@ const Signup = () => {
         }
     };
 
-  const reasonIcons = [Target, WalletCards, HeartHandshake];
+    return (
+        <div className="auth">
+            <PublicHeader page="signup" />
+            <main className="auth-main">
+                <section className="auth-card" aria-labelledby="signup-title">
+                    <h1 id="signup-title">{t('signup.title')}</h1>
+                    <p className="auth-card-sub">{t('signup.subtitle')}</p>
 
-  return (
-    <div className="login-container signup-marketing-page">
-      {/* Mismo lugar que en login, recuperar y restablecer contraseña: arriba a la derecha de la
-          página, no dentro de la tarjeta. */}
-      <LanguageSwitcher />
-      <section className="signup-story-panel animate-fade-in">
-                <div className="landing-kicker">
-                    <ShieldCheck size={18} />
-                    <span>{t('signup.landing_kicker')}</span>
-                </div>
-                <h1 className="signup-story-title">{t('signup.landing_title')}</h1>
-                <p className="signup-story-subtitle">{t('signup.landing_subtitle')}</p>
-                {/* Aquí sí tiene sentido: el formulario de esta página es de registro, así que
-                    quien ya tiene cuenta necesita una salida hacia el login. */}
-                <div className="landing-actions">
-                    <Link to="/login" className="landing-secondary-cta">{t('signup.landing_login_cta')}</Link>
-                </div>
-                <div className="signup-start-flow" aria-label={t('signup.flow_title')}>
-                    {[0, 1, 2].map((index) => (
-                        <div className="signup-flow-step" key={index}>
-                            <strong>{index + 1}</strong>
-                            <span>{t(`signup.flow.${index}`)}</span>
+                    {error && <div ref={alertaRef} className="auth-alert auth-alert-error" role="alert">{error}</div>}
+
+                    <form onSubmit={handleSubmit} className="auth-form">
+                        <div className="auth-field">
+                            <label htmlFor="signup-nick">{c.auth.signup.nickname} <span className="auth-req" aria-hidden="true">*</span></label>
+                            <input id="signup-nick" type="text" required autoComplete="username" value={formData.nickName} onInvalid={handleInvalidField} onChange={updateField('nickName')} aria-describedby="signup-nick-hint" />
+                            <span id="signup-nick-hint" className="auth-hint">{c.auth.signup.nicknameHint}</span>
                         </div>
-                    ))}
-                </div>
-                <div className="signup-reasons" aria-label={t('signup.reasons_title')}>
-                    {[0, 1, 2].map((index) => {
-                        const Icon = reasonIcons[index];
-                        return (
-                            <article className="signup-reason" key={index}>
-                                <span className="signup-reason-icon"><Icon size={22} /></span>
-                                <div>
-                                    <h2>{t(`signup.reasons.${index}.title`)}</h2>
-                                    <p>{t(`signup.reasons.${index}.description`)}</p>
-                                </div>
-                            </article>
-                        );
-                    })}
-                </div>
-                <div className="signup-trust-note">
-                    <CheckCircle2 size={18} />
-                    <span>{t('signup.privacy_note')}</span>
-                </div>
-            </section>
-
-      <div className="glass-card animate-fade-in signup-card">
-        <div className="signup-card-header">
-          <img src="/assets/logo_gambler.png" alt="Logo" className="landing-login-logo" />
-                    <h1>{t('signup.title')}</h1>
-                    <p>{t('signup.subtitle')}</p>
-                    <div className="signup-form-hints" aria-label={t('signup.form_hints_title')}>
-                        {[0, 1, 2].map((index) => (
-                            <span key={index}>{t(`signup.form_hints.${index}`)}</span>
-                        ))}
-                    </div>
-                </div>
-
-                {error && <div style={{ background: 'rgba(239, 68, 68, 0.1)', border: '1px solid var(--danger)', color: 'var(--danger)', padding: '0.75rem', borderRadius: '0.5rem', marginBottom: '1.5rem', fontSize: '0.875rem' }}>{error}</div>}
-
-                <form onSubmit={handleSubmit} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
-                    <div className="input-group" style={{ gridColumn: 'span 2' }}>
-                        <label style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                            {t('signup.nickName')} <Asterisk size={12} color="var(--danger)" />
-                        </label>
-                        <input type="text" required value={formData.nickName} onInvalid={handleInvalidField} onChange={updateField('nickName')} />
-                    </div>
-                    <div className="input-group" style={{ gridColumn: 'span 2' }}>
-                        <label>{t('signup.name')}</label>
-                        <input type="text" value={formData.name} onChange={updateField('name')} />
-                    </div>
-                    <div className="input-group" style={{ gridColumn: 'span 2' }}>
-                        <label style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                            {t('signup.email')} <Asterisk size={12} color="var(--danger)" />
-                        </label>
-                        <input type="email" required value={formData.email} onInvalid={handleInvalidField} onChange={updateField('email')} />
-                    </div>
-                    <div className="input-group">
-                        <label style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                            {t('signup.password')} <Asterisk size={12} color="var(--danger)" />
-                        </label>
-                        <input type="password" required value={formData.password} onInvalid={handleInvalidField} onChange={updateField('password')} />
-                    </div>
-                    <div className="input-group">
-                        <label style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                            {t('signup.confirm')} <Asterisk size={12} color="var(--danger)" />
-                        </label>
-                        <input type="password" required value={formData.confirmPassword} onInvalid={handleInvalidField} onChange={updateField('confirmPassword')} />
-                    </div>
-                    <div className="signup-form-note">
-                        <CheckCircle2 size={16} />
-                        <span>{t('signup.form_note')}</span>
-                    </div>
-                    <button type="submit" className="btn btn-primary signup-submit" style={{ gridColumn: 'span 2' }} disabled={loading}>
-                        {loading ? t('signup.button_loading') : t('signup.button')}
-                        {!loading && <ArrowRight size={20} />}
-                    </button>
+                        <div className="auth-field">
+                            <label htmlFor="signup-name">{t('signup.name')}</label>
+                            <input id="signup-name" type="text" autoComplete="name" value={formData.name} onChange={updateField('name')} />
+                        </div>
+                        <div className="auth-field">
+                            <label htmlFor="signup-email">{t('signup.email')} <span className="auth-req" aria-hidden="true">*</span></label>
+                            <input id="signup-email" type="email" required autoComplete="email" value={formData.email} onInvalid={handleInvalidField} onChange={updateField('email')} />
+                        </div>
+                        <div className="auth-row">
+                            <div className="auth-field">
+                                <label htmlFor="signup-password">{t('signup.password')} <span className="auth-req" aria-hidden="true">*</span></label>
+                                <input id="signup-password" type="password" required autoComplete="new-password" value={formData.password} onInvalid={handleInvalidField} onChange={updateField('password')} />
+                            </div>
+                            <div className="auth-field">
+                                <label htmlFor="signup-confirm">{t('signup.confirm')} <span className="auth-req" aria-hidden="true">*</span></label>
+                                <input id="signup-confirm" type="password" required autoComplete="new-password" value={formData.confirmPassword} onInvalid={handleInvalidField} onChange={updateField('confirmPassword')} />
+                            </div>
+                        </div>
+                        <button type="submit" className="lp-btn lp-btn-primario auth-submit" disabled={loading}>
+                            {loading ? t('signup.button_loading') : t('signup.button')}
+                            {!loading && <ArrowRight size={18} aria-hidden="true" />}
+                        </button>
 
                     {SHOW_SOCIAL_SIGNUP && (
                         <div style={{ gridColumn: 'span 2', display: 'flex', flexDirection: 'column', gap: '0.5rem', marginTop: '1rem' }}>
@@ -238,14 +188,32 @@ const Signup = () => {
                             </div>
                         </div>
                     )}
-                </form>
+                    </form>
 
-                <div style={{ marginTop: '1rem', textAlign: 'center', fontSize: '0.875rem', color: 'var(--text-muted)' }}>
-                    {t('signup.has_account')} <Link to="/login" style={{ color: 'var(--primary)', textDecoration: 'none', fontWeight: '600' }}>{t('signup.login')}</Link>
-                </div>
-                <LegalLinks variant="signup" />
-            </div>
-        </div >
+                    <div className="auth-links">
+                        <span>{t('signup.has_account')} <Link to="/login">{t('signup.login')}</Link></span>
+                    </div>
+                    <LegalLinks variant="signup" />
+                </section>
+
+                <aside className="auth-panel">
+                    <h2>{c.auth.signup.title}</h2>
+                    <ol className="auth-steps">
+                        {c.auth.signup.steps.map((paso, indice) => (
+                            <li key={paso.title}>
+                                <span className="auth-num">{indice + 1}</span>
+                                <strong>{paso.title}</strong>
+                                <span>{paso.text}</span>
+                            </li>
+                        ))}
+                    </ol>
+                    <ul className="auth-notes">
+                        {c.hero.notes.map((nota) => <li key={nota}><Check size={16} aria-hidden="true" />{nota}</li>)}
+                    </ul>
+                </aside>
+            </main>
+            <PublicFooter />
+        </div>
     );
 };
 

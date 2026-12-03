@@ -1,17 +1,14 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
-import { ArrowRight, Check, HeartHandshake, Lightbulb, MessageCircle, ShieldAlert, Target, Users, WalletCards } from 'lucide-react';
-import LanguageSwitcher from '../../components/LanguageSwitcher';
-import es from './content/es';
-import en from './content/en';
+import { ArrowRight, Check, HeartHandshake, Lightbulb, MessageCircle, Target, Users, WalletCards } from 'lucide-react';
+import { AppMock, PublicFooter, PublicHeader } from '../../components/Public/PublicShell';
+import { usePublicContent } from '../../components/Public/usePublicContent';
 import './landing.css';
 
 // Página de inicio pública: la ve quien abre ludopata.org sin sesión (por ejemplo, desde un
 // anuncio). Explica qué es Ludopata, qué incluye cada plan y lleva a crear la cuenta. Quien ya
 // tiene sesión no la ve: entra directo a la app (ver RootGate en App.jsx).
 
-const CONTENIDO = { es, en };
 const ICONOS = { users: Users, wallet: WalletCards, target: Target, lightbulb: Lightbulb, message: MessageCircle, heart: HeartHandshake };
 
 const BotonRegistro = ({ children, variante = 'primario' }) => (
@@ -30,9 +27,7 @@ const Lista = ({ items }) => (
 );
 
 const Landing = () => {
-    const { i18n } = useTranslation();
-    const idioma = (i18n.resolvedLanguage || i18n.language || 'es').split('-')[0].toLowerCase();
-    const c = CONTENIDO[idioma] || CONTENIDO.es;
+    const { idioma, c } = usePublicContent();
 
     useEffect(() => {
         document.title = idioma === 'en' ? 'Ludopata · Quit gambling with support' : 'Ludopata · Deja de apostar con apoyo';
@@ -41,17 +36,7 @@ const Landing = () => {
 
     return (
         <div className="lp">
-            <header className="lp-header">
-                <Link to="/" className="lp-brand">
-                    <img src="/assets/logo_gambler.png" alt="" />
-                    <span>Ludopata</span>
-                </Link>
-                <nav className="lp-nav">
-                    <LanguageSwitcher style={{ position: 'relative', top: 'auto', right: 'auto' }} />
-                    <Link to="/login" className="lp-nav-login">{c.nav.login}</Link>
-                    <Link to="/signup" className="lp-btn lp-btn-primario lp-nav-cta">{c.nav.signup}</Link>
-                </nav>
-            </header>
+            <PublicHeader page="landing" />
 
             <section className="lp-hero">
                 <div className="lp-hero-copy">
@@ -67,29 +52,7 @@ const Landing = () => {
                     </ul>
                 </div>
 
-                {/* Maqueta de la app hecha con HTML: así pesa poco y se traduce con el resto. */}
-                <div className="lp-mock" aria-hidden="true">
-                    <div className="lp-mock-card lp-mock-main">
-                        <div className="lp-mock-row">
-                            <div>
-                                <span className="lp-mock-label">{c.mock.days}</span>
-                                <strong className="lp-mock-big">{c.mock.daysValue}</strong>
-                            </div>
-                            <img src="/assets/logo_gambler.png" alt="" className="lp-mock-coin" />
-                        </div>
-                        <span className="lp-mock-label">{c.mock.debt} · {c.mock.debtValue}</span>
-                        <div className="lp-mock-bar"><span style={{ width: c.mock.debtValue }} /></div>
-                        <div className="lp-mock-commit">
-                            <span className="lp-mock-label">{c.mock.commitment}</span>
-                            <p>{c.mock.commitmentText}</p>
-                        </div>
-                    </div>
-                    <div className="lp-mock-card lp-mock-post">
-                        <div className="lp-mock-author"><span className="lp-mock-avatar">M</span>{c.mock.postAuthor}</div>
-                        <p>{c.mock.post}</p>
-                    </div>
-                    <span className="lp-mock-sample">{c.mock.sample}</span>
-                </div>
+                <AppMock />
             </section>
 
             <section className="lp-section">
@@ -167,18 +130,7 @@ const Landing = () => {
                 <BotonRegistro variante="claro">{c.closing.cta}</BotonRegistro>
             </section>
 
-            <footer className="lp-footer">
-                <p className="lp-safety"><ShieldAlert size={18} aria-hidden="true" />{c.safety}</p>
-                <div className="lp-footer-row">
-                    <span>© {new Date().getFullYear()} {c.footer.rights}</span>
-                    <nav>
-                        <Link to="/legal/terms">{c.footer.terms}</Link>
-                        <Link to="/legal/privacy">{c.footer.privacy}</Link>
-                        <Link to="/legal/refunds">{c.footer.refunds}</Link>
-                        <a href="mailto:info@ludopata.org">info@ludopata.org</a>
-                    </nav>
-                </div>
-            </footer>
+            <PublicFooter />
         </div>
     );
 };

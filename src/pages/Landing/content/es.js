@@ -87,6 +87,23 @@ const es = {
         text: 'Crea tu cuenta, escribe tu primer compromiso y preséntate. No tienes que tenerlo todo resuelto para empezar.',
         cta: 'Crear cuenta gratis'
     },
+    // Panel lateral del login y del registro.
+    auth: {
+        login: {
+            title: 'Qué bueno verte de nuevo',
+            text: 'Tus compromisos, tus deudas y la comunidad siguen donde los dejaste.'
+        },
+        signup: {
+            title: 'Así empiezas',
+            steps: [
+                { title: 'Crea tu cuenta', text: 'Tu correo, un apodo y una contraseña.' },
+                { title: 'Confirma tu correo', text: 'Te enviamos un código para verificarlo.' },
+                { title: 'Escribe tu primer compromiso', text: 'Y preséntate en la comunidad cuando quieras.' }
+            ],
+            nickname: 'Apodo',
+            nicknameHint: 'Así te verán en la comunidad.'
+        }
+    },
     safety: 'Ludopata no atiende emergencias. Si estás en peligro o piensas en hacerte daño, llama a los servicios de emergencia de tu país.',
     footer: { terms: 'Términos', privacy: 'Privacidad', refunds: 'Reembolsos', rights: 'Ludopata, LLC' }
 };

@@ -1,14 +1,17 @@
 import React, { useState } from 'react';
 import { useNavigate, Link, useLocation } from 'react-router-dom';
 import { authService } from '../services/api';
-import { ArrowRight, CheckCircle2, HeartHandshake, Lock, Mail, ShieldCheck, Sparkles, WalletCards } from 'lucide-react';
+import { ArrowRight, Lock, Mail } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useTranslation } from 'react-i18next';
-import LanguageSwitcher from '../components/LanguageSwitcher';
+import { AppMock, PublicFooter, PublicHeader } from '../components/Public/PublicShell';
+import { usePublicContent } from '../components/Public/usePublicContent';
 import LegalLinks from '../components/LegalLinks';
+import './Auth/auth.css';
 
 const Login = () => {
     const { t } = useTranslation();
+    const { c } = usePublicContent();
     const location = useLocation();
     const verifiedEmail = location.state?.verifiedEmail || '';
     const [formData, setFormData] = useState({ login: verifiedEmail, password: '', loginType: 0 });
@@ -33,87 +36,28 @@ const Login = () => {
         }
     };
 
-    const benefitIcons = [WalletCards, ShieldCheck, HeartHandshake];
-
     return (
-        <div className="login-container landing-login-page landing-login-page-focused">
-            <LanguageSwitcher />
-            <section className="landing-hero animate-fade-in">
-                <div className="landing-hero-copy">
-                    <div className="landing-kicker">
-                        <Sparkles size={18} />
-                        <span>{t('login.landing_kicker')}</span>
-                    </div>
-                    <h1 className="landing-title">{t('login.landing_title')}</h1>
-                    <p className="landing-subtitle">{t('login.landing_subtitle')}</p>
-                    <div className="landing-impact-strip" aria-label={t('login.impact_label')}>
-                        <div>
-                            <strong>{t('login.impact_1_value')}</strong>
-                            <span>{t('login.impact_1_label')}</span>
-                        </div>
-                        <div>
-                            <strong>{t('login.impact_2_value')}</strong>
-                            <span>{t('login.impact_2_label')}</span>
-                        </div>
-                        <div>
-                            <strong>{t('login.impact_3_value')}</strong>
-                            <span>{t('login.impact_3_label')}</span>
-                        </div>
-                    </div>
-                    <div className="landing-actions">
-                        <Link to="/signup" className="landing-primary-cta">
-                            {t('login.landing_cta')}
-                            <ArrowRight size={20} />
-                        </Link>
-                    </div>
-                    <div className="landing-proof">
-                        <CheckCircle2 size={18} />
-                        <span>{t('login.landing_proof')}</span>
-                    </div>
-                </div>
+        <div className="auth">
+            <PublicHeader page="login" />
+            <main className="auth-main">
+                <section className="auth-card" aria-labelledby="login-title">
+                    <h1 id="login-title">{t('login.title')}</h1>
+                    <p className="auth-card-sub">{t('login.subtitle')}</p>
 
-                <div className="landing-benefits">
-                    {[0, 1, 2].map((index) => {
-                        const Icon = benefitIcons[index];
-                        return (
-                            <article className="landing-benefit-card" key={index}>
-                                <div className="landing-benefit-icon"><Icon size={24} /></div>
-                                <div>
-                                    <h2>{t(`login.benefits.${index}.title`)}</h2>
-                                    <p>{t(`login.benefits.${index}.description`)}</p>
-                                </div>
-                            </article>
-                        );
-                    })}
-                </div>
-            </section>
+                    {successMessage && <div className="auth-alert auth-alert-ok" role="status">{successMessage}</div>}
+                    {error && <div className="auth-alert auth-alert-error" role="alert">{error}</div>}
 
-            <aside className="landing-login-side animate-fade-in">
-                <div id="login-form" className="glass-card landing-login-card">
-                    <div className="landing-login-header">
-                        <img
-                            src="/assets/logo_gambler.png"
-                            alt="Logo"
-                            className="landing-login-logo"
-                        />
-                        <h2>{t('login.title')}</h2>
-                        <p>{t('login.subtitle')}</p>
-                    </div>
-
-                    {successMessage && <div style={{ background: 'rgba(16, 185, 129, 0.12)', border: '1px solid #10b981', color: '#047857', padding: '0.75rem', borderRadius: '0.5rem', marginBottom: '1.5rem', fontSize: '0.875rem', fontWeight: 700 }}>{successMessage}</div>}
-                    {error && <div style={{ background: 'rgba(239, 68, 68, 0.1)', border: '1px solid var(--danger)', color: 'var(--danger)', padding: '0.75rem', borderRadius: '0.5rem', marginBottom: '1.5rem', fontSize: '0.875rem' }}>{error}</div>}
-
-                    <form onSubmit={handleSubmit} autoComplete="off">
-                        <div className="input-group">
-                            <label>{t('login.email_user')}</label>
-                            <div style={{ position: 'relative' }}>
-                                <Mail size={18} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
+                    <form onSubmit={handleSubmit} autoComplete="off" className="auth-form">
+                        <div className="auth-field">
+                            <label htmlFor="login-email">{t('login.email_user')}</label>
+                            <div className="auth-input">
+                                <Mail size={18} aria-hidden="true" />
                                 <input
+                                    id="login-email"
                                     type="email"
                                     name="login"
                                     autoComplete="email"
                                     placeholder={t('login.email_placeholder')}
-                                    style={{ paddingLeft: '2.5rem' }}
                                     value={formData.login}
                                     onChange={(e) => setFormData({ ...formData, login: e.target.value })}
                                     required
@@ -121,16 +65,16 @@ const Login = () => {
                             </div>
                         </div>
 
-                        <div className="input-group">
-                            <label>{t('login.password')}</label>
-                            <div style={{ position: 'relative' }}>
-                                <Lock size={18} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
+                        <div className="auth-field">
+                            <label htmlFor="login-password">{t('login.password')}</label>
+                            <div className="auth-input">
+                                <Lock size={18} aria-hidden="true" />
                                 <input
+                                    id="login-password"
                                     type="password"
                                     name="password"
                                     autoComplete="current-password"
                                     placeholder={t('login.password_placeholder')}
-                                    style={{ paddingLeft: '2.5rem' }}
                                     value={formData.password}
                                     onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                                     required
@@ -138,21 +82,26 @@ const Login = () => {
                             </div>
                         </div>
 
-                        <button type="submit" className="btn btn-primary" style={{ width: '100%', marginTop: '1rem' }} disabled={loading}>
+                        <button type="submit" className="lp-btn lp-btn-primario auth-submit" disabled={loading}>
                             {loading ? t('login.button_loading') : t('login.button')}
+                            {!loading && <ArrowRight size={18} aria-hidden="true" />}
                         </button>
                     </form>
 
-                    <div style={{ marginTop: '1.35rem', textAlign: 'center', fontSize: '0.875rem', color: 'var(--text-muted)' }}>
-                        <Link to="/recovery-password" style={{ color: 'var(--primary)', textDecoration: 'none' }}>{t('login.forgot_password')}</Link>
-                        <div style={{ marginTop: '0.75rem' }}>
-                            {t('login.no_account')} <Link to="/signup" style={{ color: 'var(--primary)', textDecoration: 'none', fontWeight: '600' }}>{t('login.signup')}</Link>
-                        </div>
+                    <div className="auth-links">
+                        <Link to="/recovery-password">{t('login.forgot_password')}</Link>
+                        <span>{t('login.no_account')} <Link to="/signup">{t('login.signup')}</Link></span>
                     </div>
                     <LegalLinks />
-                </div>
+                </section>
 
-            </aside>
+                <aside className="auth-panel">
+                    <h2>{c.auth.login.title}</h2>
+                    <p>{c.auth.login.text}</p>
+                    <AppMock compact />
+                </aside>
+            </main>
+            <PublicFooter />
         </div>
     );
 };

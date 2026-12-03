@@ -81,6 +81,23 @@ const en = {
         text: 'Create your account, write your first commitment and say hello. You do not need to have everything figured out to start.',
         cta: 'Create free account'
     },
+    // Side panel of the sign-in and sign-up pages.
+    auth: {
+        login: {
+            title: 'Good to see you again',
+            text: 'Your commitments, your debts and the community are right where you left them.'
+        },
+        signup: {
+            title: 'How you start',
+            steps: [
+                { title: 'Create your account', text: 'Your email, a nickname and a password.' },
+                { title: 'Confirm your email', text: 'We send you a code to verify it.' },
+                { title: 'Write your first commitment', text: 'And say hello to the community whenever you want.' }
+            ],
+            nickname: 'Nickname',
+            nicknameHint: 'This is how people will see you in the community.'
+        }
+    },
     safety: 'Ludopata does not handle emergencies. If you are in danger or thinking about harming yourself, call your country\'s emergency services.',
     footer: { terms: 'Terms', privacy: 'Privacy', refunds: 'Refunds', rights: 'Ludopata, LLC' }
 };
