@@ -1,62 +1,76 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { authService } from '../services/api';
-import { KeyRound, Mail } from 'lucide-react';
+import { ArrowRight, KeyRound, Mail } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import LanguageSwitcher from '../components/LanguageSwitcher';
+import { PublicFooter, PublicHeader } from '../components/Public/PublicShell';
+import './Auth/auth.css';
 
 const RecoveryPassword = () => {
     const { t } = useTranslation();
     const [email, setEmail] = useState('');
     const [loading, setLoading] = useState(false);
     const [sent, setSent] = useState(false);
+    const [error, setError] = useState('');
     const navigate = useNavigate();
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        setError('');
         setLoading(true);
         try {
             await authService.recoveryPassword({ email });
             setSent(true);
             setTimeout(() => navigate('/reset-password', { state: { email } }), 2000);
         } catch (err) {
-            alert('Error: ' + (err.response?.data?.message || t('recovery.error_default')));
+            setError(err.response?.data?.message || t('recovery.error_default'));
         } finally {
             setLoading(false);
         }
     };
 
     return (
-        <div className="login-container" style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '100vh', position: 'relative' }}>
-            <LanguageSwitcher />
-            <div className="glass-card animate-fade-in" style={{ width: '100%', maxWidth: '400px', padding: '2.5rem', textAlign: 'center' }}>
-                <KeyRound size={48} color="var(--primary)" style={{ marginBottom: '1.5rem' }} />
-                <h1>{t('recovery.title')}</h1>
-                <p style={{ color: 'var(--text-muted)', marginBottom: '2rem' }}>
-                    {sent ? t('recovery.sent_subtitle') : t('recovery.subtitle')}
-                </p>
+        <div className="auth">
+            <PublicHeader page="login" />
+            <main className="auth-main auth-main-single">
+                <section className="auth-card" aria-labelledby="recovery-title">
+                    <span className="auth-card-icon"><KeyRound size={26} aria-hidden="true" /></span>
+                    <h1 id="recovery-title">{t('recovery.title')}</h1>
+                    <p className="auth-card-sub">{t('recovery.subtitle')}</p>
 
-                {!sent && (
-                    <form onSubmit={handleSubmit}>
-                        <div className="input-group">
-                            <input
-                                type="email"
-                                placeholder={t('recovery.email_placeholder')}
-                                required
-                                value={email}
-                                onChange={(e) => setEmail(e.target.value)}
-                            />
-                        </div>
-                        <button className="btn btn-primary" style={{ width: '100%' }} disabled={loading}>
-                            {loading ? t('recovery.button_loading') : t('recovery.button')}
-                        </button>
-                    </form>
-                )}
+                    {sent && <div className="auth-alert auth-alert-ok" role="status">{t('recovery.sent_subtitle')}</div>}
+                    {error && <div className="auth-alert auth-alert-error" role="alert">{error}</div>}
 
-                <div style={{ marginTop: '2rem' }}>
-                    <Link to="/login" style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>{t('recovery.back_login')}</Link>
-                </div>
-            </div>
+                    {!sent && (
+                        <form onSubmit={handleSubmit} className="auth-form">
+                            <div className="auth-field">
+                                <label htmlFor="recovery-email">{t('recovery.email_label')}</label>
+                                <div className="auth-input">
+                                    <Mail size={18} aria-hidden="true" />
+                                    <input
+                                        id="recovery-email"
+                                        type="email"
+                                        autoComplete="email"
+                                        placeholder={t('recovery.email_placeholder')}
+                                        required
+                                        value={email}
+                                        onChange={(e) => setEmail(e.target.value)}
+                                    />
+                                </div>
+                            </div>
+                            <button type="submit" className="lp-btn lp-btn-primario auth-submit" disabled={loading}>
+                                {loading ? t('recovery.button_loading') : t('recovery.button')}
+                                {!loading && <ArrowRight size={18} aria-hidden="true" />}
+                            </button>
+                        </form>
+                    )}
+
+                    <div className="auth-links">
+                        <Link to="/login">{t('recovery.back_login')}</Link>
+                    </div>
+                </section>
+            </main>
+            <PublicFooter />
         </div>
     );
 };

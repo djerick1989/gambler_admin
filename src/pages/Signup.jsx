@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
 import { useNavigate, Link, useLocation } from 'react-router-dom';
 import { authService } from '../services/api';
-import { ArrowRight, Check, Facebook, Twitter, Chrome, Smartphone } from 'lucide-react';
+import { ArrowRight, Facebook, Twitter, Chrome, Smartphone } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { PublicFooter, PublicHeader } from '../components/Public/PublicShell';
 import { usePublicContent } from '../components/Public/usePublicContent';
 import LegalLinks from '../components/LegalLinks';
+import SignupSteps from './Auth/SignupSteps';
 import './Auth/auth.css';
 
 /**
@@ -196,21 +197,7 @@ const Signup = () => {
                     <LegalLinks variant="signup" />
                 </section>
 
-                <aside className="auth-panel">
-                    <h2>{c.auth.signup.title}</h2>
-                    <ol className="auth-steps">
-                        {c.auth.signup.steps.map((paso, indice) => (
-                            <li key={paso.title}>
-                                <span className="auth-num">{indice + 1}</span>
-                                <strong>{paso.title}</strong>
-                                <span>{paso.text}</span>
-                            </li>
-                        ))}
-                    </ol>
-                    <ul className="auth-notes">
-                        {c.hero.notes.map((nota) => <li key={nota}><Check size={16} aria-hidden="true" />{nota}</li>)}
-                    </ul>
-                </aside>
+                <SignupSteps current={0} />
             </main>
             <PublicFooter />
         </div>

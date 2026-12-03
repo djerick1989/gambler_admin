@@ -58,6 +58,30 @@
 }
 .auth-steps strong { font-size: 1.05rem; }
 .auth-steps span:last-child { color: #c9d8d0; line-height: 1.5; }
+/* Cuando el panel marca el avance: los pasos hechos llevan una palomita y el que sigue, un aro. */
+.auth-steps li.done .auth-num { background: #2a9563; color: #fff; }
+.auth-steps li.done strong { color: #c9d8d0; }
+.auth-steps li.current .auth-num { box-shadow: 0 0 0 4px rgba(212, 144, 0, 0.35); }
+.auth-steps li.current ~ li .auth-num { background: rgba(255, 250, 240, 0.14); color: #fffaf0; }
+
+/* Páginas de un solo paso (recuperar y restablecer la contraseña): solo la tarjeta, centrada. */
+.auth-main-single { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'form'; }
+.auth-main-single .auth-card { max-width: 480px; }
+
+.auth-card-icon {
+  width: 52px; height: 52px; border-radius: 14px;
+  display: inline-grid; place-items: center;
+  background: rgba(212, 144, 0, 0.14); color: #9a6800;
+  margin-bottom: 1.1rem;
+}
+
+.auth-field input:disabled { background: var(--bg-light, #f8fafc); color: var(--text-muted); }
+.auth-code input { text-align: center; font-size: 1.5rem; letter-spacing: 0.5rem; font-weight: 700; }
+.auth-code input::placeholder { font-size: 1rem; letter-spacing: 0.05rem; font-weight: 400; }
+
+.auth-linkbtn { background: none; border: 0; padding: 0; font: inherit; color: #9a6800; font-weight: 600; cursor: pointer; }
+.auth-linkbtn:hover:not(:disabled) { text-decoration: underline; }
+.auth-linkbtn:disabled { color: var(--text-muted); cursor: wait; }
 
 .auth-notes { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; color: #d9e4dd; font-size: 0.95rem; }
 .auth-notes li { display: inline-flex; align-items: center; gap: 0.35rem; }

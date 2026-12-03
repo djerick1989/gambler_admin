@@ -1,26 +1,32 @@
 import React, { useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { authService } from '../services/api';
-import { Lock } from 'lucide-react';
+import { ArrowRight, LockKeyhole } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import LanguageSwitcher from '../components/LanguageSwitcher';
+import { PublicFooter, PublicHeader } from '../components/Public/PublicShell';
+import './Auth/auth.css';
 
 const ResetPassword = () => {
     const { t } = useTranslation();
     const location = useLocation();
     const navigate = useNavigate();
+    // El correo llega desde "Recuperar contraseña". Si la persona recarga la página, se pierde: en
+    // ese caso el campo queda editable para que pueda escribirlo y no se quede atascada.
+    const correoConocido = location.state?.email || '';
     const [formData, setFormData] = useState({
-        email: location.state?.email || '',
+        email: correoConocido,
         code: '',
         newPassword: '',
         confirmPassword: ''
     });
     const [loading, setLoading] = useState(false);
+    const [error, setError] = useState('');
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        setError('');
         if (formData.newPassword !== formData.confirmPassword) {
-            alert(t('reset_password.error_mismatch'));
+            setError(t('reset_password.error_mismatch'));
             return;
         }
         setLoading(true);
@@ -31,48 +37,75 @@ const ResetPassword = () => {
                 newPassword: formData.newPassword
             };
             await authService.resetPassword(payload);
-            alert(t('reset_password.success'));
-            navigate('/login');
+            // El aviso de éxito se muestra en el login, con el correo ya escrito.
+            navigate('/login', { state: { message: t('reset_password.success'), verifiedEmail: formData.email } });
         } catch (err) {
-            alert('Error: ' + (err.response?.data?.message || 'Código inválido o error de sistema'));
+            setError(err.response?.data?.message || t('reset_password.error_default'));
         } finally {
             setLoading(false);
         }
     };
 
     return (
-        <div className="login-container" style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '100vh', position: 'relative' }}>
-            <LanguageSwitcher />
-            <div className="glass-card animate-fade-in" style={{ width: '100%', maxWidth: '400px', padding: '2.5rem' }}>
-                <h1 style={{ textAlign: 'center', marginBottom: '2rem' }}>{t('reset_password.title')}</h1>
-                <form onSubmit={handleSubmit}>
-                    <div className="input-group">
-                        <label>{t('reset_password.email_sent')}</label>
-                        <input type="text" value={formData.email} disabled style={{ backgroundColor: '#f0f0f0', color: '#666' }} />
+        <div className="auth">
+            <PublicHeader page="login" />
+            <main className="auth-main auth-main-single">
+                <section className="auth-card" aria-labelledby="reset-title">
+                    <span className="auth-card-icon"><LockKeyhole size={26} aria-hidden="true" /></span>
+                    <h1 id="reset-title">{t('reset_password.title')}</h1>
+                    <p className="auth-card-sub">{t('reset_password.subtitle')}</p>
+
+                    {error && <div className="auth-alert auth-alert-error" role="alert">{error}</div>}
+
+                    <form onSubmit={handleSubmit} className="auth-form">
+                        <div className="auth-field">
+                            <label htmlFor="reset-email">{t('reset_password.email_sent')}</label>
+                            <input
+                                id="reset-email"
+                                type="email"
+                                required
+                                autoComplete="email"
+                                value={formData.email}
+                                disabled={Boolean(correoConocido)}
+                                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                            />
+                        </div>
+                        <div className="auth-field auth-code">
+                            <label htmlFor="reset-code">{t('reset_password.code')}</label>
+                            <input
+                                id="reset-code"
+                                type="text"
+                                inputMode="numeric"
+                                autoComplete="one-time-code"
+                                required
+                                value={formData.code}
+                                onChange={(e) => setFormData({ ...formData, code: e.target.value.replace(/\D/g, '') })}
+                                placeholder={t('reset_password.code_placeholder')}
+                            />
+                        </div>
+                        <div className="auth-row">
+                            <div className="auth-field">
+                                <label htmlFor="reset-new">{t('reset_password.new_password')}</label>
+                                <input id="reset-new" type="password" required autoComplete="new-password" value={formData.newPassword} onChange={(e) => setFormData({ ...formData, newPassword: e.target.value })} />
+                            </div>
+                            <div className="auth-field">
+                                <label htmlFor="reset-confirm">{t('reset_password.confirm_password')}</label>
+                                <input id="reset-confirm" type="password" required autoComplete="new-password" value={formData.confirmPassword} onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })} />
+                            </div>
+                        </div>
+                        <button type="submit" className="lp-btn lp-btn-primario auth-submit" disabled={loading}>
+                            {loading ? t('reset_password.button_loading') : t('reset_password.button')}
+                            {!loading && <ArrowRight size={18} aria-hidden="true" />}
+                        </button>
+                    </form>
+
+                    <div className="auth-links">
+                        <Link to="/recovery-password">{t('reset_password.request_new')}</Link>
+                        <Link to="/login">{t('recovery.back_login')}</Link>
                     </div>
-                    <div className="input-group">
-                        <label>{t('reset_password.code')}</label>
-                        <input
-                            type="text"
-                            required
-                            value={formData.code}
-                            onChange={(e) => setFormData({ ...formData, code: e.target.value.replace(/\D/g, '') })}
-                            placeholder={t('reset_password.code_placeholder')}
-                        />
-                    </div>
-                    <div className="input-group">
-                        <label>{t('reset_password.new_password')}</label>
-                        <input type="password" required value={formData.newPassword} onChange={(e) => setFormData({ ...formData, newPassword: e.target.value })} />
-                    </div>
-                    <div className="input-group">
-                        <label>{t('reset_password.confirm_password')}</label>
-                        <input type="password" required value={formData.confirmPassword} onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })} />
-                    </div>
-                    <button className="btn btn-primary" style={{ width: '100%', marginTop: '1rem' }} disabled={loading}>
-                        {loading ? t('reset_password.button_loading') : t('reset_password.button')}
-                    </button>
-                </form>
-            </div>
+                </section>
+            </main>
+            <PublicFooter />
         </div>
     );
 };
