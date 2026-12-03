@@ -50,10 +50,9 @@ const en = {
         },
         premium: {
             name: 'Premium',
-            from: 'from',
-            price: '$4',
+            price: '$5',
             per: 'a month',
-            note: 'on the annual plan',
+            note: 'Or $4 a month if you choose the annual plan ($48 a year).',
             items: ['Everything in Free, without limits', 'Support from a person on our team', 'Create and share strategies', 'All self-assessments', 'Unlimited conversations with the assistant']
         },
         // Live Stripe prices. If they change there, change them here too.

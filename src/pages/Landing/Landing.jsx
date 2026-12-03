@@ -132,7 +132,7 @@ const Landing = () => {
                     <article className="lp-plan lp-plan-premium">
                         <h3>{c.plans.premium.name}</h3>
                         <p className="lp-plan-price">
-                            <span>{c.plans.premium.from}</span> <strong>{c.plans.premium.price}</strong> <span>{c.plans.premium.per}</span>
+                            <strong>{c.plans.premium.price}</strong> <span>{c.plans.premium.per}</span>
                         </p>
                         <p className="lp-plan-note">{c.plans.premium.note}</p>
                         <Lista items={c.plans.premium.items} />

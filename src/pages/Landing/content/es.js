@@ -56,10 +56,9 @@ const es = {
         },
         premium: {
             name: 'Premium',
-            from: 'desde',
-            price: '$4',
+            price: '$5',
             per: 'al mes',
-            note: 'en el plan anual',
+            note: 'O $4 al mes si eliges el plan anual ($48 al año).',
             items: ['Todo lo del plan gratis, sin límites', 'Apoyo de una persona de nuestro equipo', 'Crear y compartir estrategias', 'Todas las autoevaluaciones', 'Conversaciones ilimitadas con el asistente']
         },
         // Precios de Stripe en modo real. Si cambian allí, cambiarlos aquí también.
