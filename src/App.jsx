@@ -1,5 +1,5 @@
 import React, { lazy, Suspense } from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Login from './pages/Login';
 import MainLayout from './layouts/MainLayout';
 import { AuthProvider, useAuth } from './context/AuthContext';
@@ -78,6 +78,7 @@ const RelapseForm = lazy(() => import('./pages/CustomerRelapse/RelapseForm'));
 const RelapseConclusion = lazy(() => import('./pages/CustomerRelapse/RelapseConclusion'));
 const SubscriptionPage = lazy(() => import('./pages/SubscriptionPage'));
 const LegalPage = lazy(() => import('./pages/Legal/LegalPage'));
+const Landing = lazy(() => import('./pages/Landing/Landing'));
 
 const CargandoPantalla = () => (
   <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh', color: 'var(--text-muted)' }} />
@@ -96,6 +97,22 @@ const ProtectedRoute = ({ children }) => {
     return <Navigate to="/login" replace />;
   }
   return children;
+};
+
+// La raíz "/" tiene dos caras: quien no tiene sesión ve la página de inicio pública (a donde llevan
+// los anuncios y los enlaces compartidos); quien sí la tiene entra a la app como siempre. El resto
+// de rutas privadas siguen mandando al login.
+const RootGate = () => {
+  const { user } = useAuth();
+  const location = useLocation();
+  const sinSesion = !localStorage.getItem('token') && !user;
+
+  if (sinSesion && location.pathname === '/') return <Landing />;
+  return (
+    <ProtectedRoute>
+      <MainLayout />
+    </ProtectedRoute>
+  );
 };
 
 const AdminRoute = ({ children }) => {
@@ -137,11 +154,7 @@ function App() {
               <Route path="/legal" element={<Navigate to="/legal/terms" replace />} />
               <Route path="/legal/:doc" element={<LegalPage />} />
 
-              <Route path="/" element={
-                <ProtectedRoute>
-                  <MainLayout />
-                </ProtectedRoute>
-              }>
+              <Route path="/" element={<RootGate />}>
                 <Route index element={
                   <AdminRoute>
                     <Dashboard />
