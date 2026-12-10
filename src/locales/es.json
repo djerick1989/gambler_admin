@@ -268,14 +268,24 @@
         },
         "validation": {
             "required": "Completa este campo.",
-            "email": "Ingresa un correo electrónico válido."
+            "email": "Ingresa un correo electrónico válido.",
+            "nickname_min": "El apodo debe tener al menos 2 caracteres.",
+            "password_min": "La contraseña debe tener al menos 6 caracteres."
         },
         "errors": {
             "email_taken": "Ese correo ya tiene una cuenta. Inicia sesión o usa otro correo.",
             "nickname_taken": "Ese nombre de usuario ya está en uso. Elige otro.",
             "user_exists": "El usuario ya existe"
         },
-        "landing_login_cta": "Ya tengo cuenta"
+        "landing_login_cta": "Ya tengo cuenta",
+        "value_points": [
+            "Gratis y sin tarjeta",
+            "Participas con un apodo: nadie sabe quién eres",
+            "Comunidad, plan de deudas y apoyo cuando lleguen las ganas"
+        ],
+        "show_password": "Mostrar contraseña",
+        "hide_password": "Ocultar contraseña",
+        "password_hint": "Al menos 6 caracteres."
     },
     "reset_password": {
         "title": "Crea una contraseña nueva",

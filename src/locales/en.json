@@ -268,14 +268,24 @@
         },
         "validation": {
             "required": "Please fill out this field.",
-            "email": "Please enter a valid email address."
+            "email": "Please enter a valid email address.",
+            "nickname_min": "Your nickname must be at least 2 characters long.",
+            "password_min": "Your password must be at least 6 characters long."
         },
         "errors": {
             "email_taken": "That email already has an account. Sign in or use another email.",
             "nickname_taken": "That username is already taken. Please choose another.",
             "user_exists": "User already exists"
         },
-        "landing_login_cta": "I already have an account"
+        "landing_login_cta": "I already have an account",
+        "value_points": [
+            "Free, no card needed",
+            "You join with a nickname: nobody knows who you are",
+            "Community, a debt plan and support when the urge hits"
+        ],
+        "show_password": "Show password",
+        "hide_password": "Hide password",
+        "password_hint": "At least 6 characters."
     },
     "reset_password": {
         "title": "Create a new password",

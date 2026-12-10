@@ -145,6 +145,32 @@
 
 .auth-submit { width: 100%; margin-top: 0.5rem; }
 
+/* Tres razones encima del formulario de registro, para quien llega desde un anuncio. */
+.auth-valor { list-style: none; margin: -0.5rem 0 1.5rem; padding: 0; display: grid; gap: 0.45rem; }
+.auth-valor li { display: flex; align-items: flex-start; gap: 0.5rem; color: var(--text-main); font-size: 0.95rem; line-height: 1.4; }
+.auth-valor svg { flex: none; margin-top: 2px; color: #2a9563; }
+
+/* Contraseña con botón para mostrarla (sustituye al campo "Confirmar"). */
+.auth-pass { position: relative; }
+.auth-pass input { padding-right: 3rem; }
+.auth-pass-toggle {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.auth-pass-toggle:hover { color: var(--text-main); background: rgba(15, 23, 42, 0.05); }
+.auth-pass-toggle:focus-visible { outline: 2px solid var(--lp-gold); outline-offset: 1px; }
+
 .auth-alert { border-radius: 12px; padding: 0.8rem 1rem; margin-bottom: 1.25rem; font-size: 0.92rem; line-height: 1.45; }
 .auth-alert-error { background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.5); color: #b91c1c; }
 .auth-alert-ok { background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.55); color: #047857; font-weight: 600; }

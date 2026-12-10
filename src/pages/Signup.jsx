@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, Link, useLocation } from 'react-router-dom';
 import { authService } from '../services/api';
-import { ArrowRight, Facebook, Twitter, Chrome, Smartphone } from 'lucide-react';
+import { ArrowRight, Facebook, Twitter, Chrome, Smartphone, Check, Eye, EyeOff } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { PublicFooter, PublicHeader } from '../components/Public/PublicShell';
 import { usePublicContent } from '../components/Public/usePublicContent';
@@ -36,6 +36,21 @@ const SIGNUP_ERROR_KEYS = {
  */
 const esCodigoInterno = (texto) => /^[A-Z0-9_]+$/.test(texto.trim());
 
+/**
+ * Campos que el servidor devuelve en un 400 de validación ("errors": { "Password": [...] }), con el
+ * mensaje que se muestra. Las reglas del servidor: apodo de al menos 2 caracteres, correo válido y
+ * contraseña de al menos 6.
+ */
+const VALIDATION_ERROR_KEYS = {
+    nickname: 'signup.validation.nickname_min',
+    email: 'signup.validation.email',
+    password: 'signup.validation.password_min',
+    confirmpassword: 'signup.validation.password_min'
+};
+
+const NICK_MIN = 2;
+const PASSWORD_MIN = 6;
+
 const SHOW_SOCIAL_SIGNUP = false;
 
 const Signup = () => {
@@ -57,6 +72,7 @@ const Signup = () => {
     }, [i18n.language]);
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
+    const [verPassword, setVerPassword] = useState(false);
     const navigate = useNavigate();
 
     React.useEffect(() => {
@@ -91,6 +107,12 @@ const Signup = () => {
             return;
         }
 
+        // Los mismos mínimos que exige el servidor; así la persona sabe qué corregir antes de enviar.
+        if (input.validity.tooShort) {
+            input.setCustomValidity(t(input.id === 'signup-nick' ? 'signup.validation.nickname_min' : 'signup.validation.password_min'));
+            return;
+        }
+
         input.setCustomValidity('');
     };
 
@@ -105,13 +127,11 @@ const Signup = () => {
     const handleSubmit = async (e) => {
         e.preventDefault();
         setError('');
-        if (formData.password !== formData.confirmPassword) {
-            setError(t('signup.password_mismatch'));
-            return;
-        }
         setLoading(true);
         try {
-            await authService.signup(formData);
+            // Ya no se pide repetir la contraseña (hay un botón para verla); el servidor sigue
+            // esperando el campo de confirmación, así que se envía la misma.
+            await authService.signup({ ...formData, confirmPassword: formData.password });
             trackCompleteRegistration();
             sessionStorage.setItem('pendingVerificationEmail', formData.email);
             navigate('/verify-email', { state: { email: formData.email } });
@@ -120,9 +140,18 @@ const Signup = () => {
             const backendMessage = payload?.errorMessage || payload?.message || (typeof payload?.data === 'string' ? payload.data : null);
             const normalizedMessage = backendMessage?.trim().toLowerCase();
             const translationKey = SIGNUP_ERROR_KEYS[normalizedMessage];
+            const camposConError = payload?.errors && typeof payload.errors === 'object' ? Object.keys(payload.errors) : [];
 
             if (translationKey) {
                 setError(t(translationKey));
+            } else if (camposConError.length) {
+                // Errores de validación del servidor (400): se dice qué campo corregir en vez del
+                // genérico "Error al registrarse".
+                const mensajes = camposConError
+                    .map((campo) => VALIDATION_ERROR_KEYS[campo.toLowerCase()])
+                    .filter(Boolean)
+                    .map((clave) => t(clave));
+                setError(mensajes.length ? [...new Set(mensajes)].join(' ') : t('signup.error_default'));
             } else if (backendMessage && !esCodigoInterno(backendMessage)) {
                 setError(backendMessage);
             } else {
@@ -141,31 +170,34 @@ const Signup = () => {
                     <h1 id="signup-title">{t('signup.title')}</h1>
                     <p className="auth-card-sub">{t('signup.subtitle')}</p>
 
+                    {/* Quien llega desde un anuncio aún no sabe qué es Ludopata: tres razones antes del formulario. */}
+                    <ul className="auth-valor">
+                        {[0, 1, 2].map((i) => (
+                            <li key={i}><Check size={16} aria-hidden="true" />{t(`signup.value_points.${i}`)}</li>
+                        ))}
+                    </ul>
+
                     {error && <div ref={alertaRef} className="auth-alert auth-alert-error" role="alert">{error}</div>}
 
                     <form onSubmit={handleSubmit} className="auth-form">
                         <div className="auth-field">
                             <label htmlFor="signup-nick">{c.auth.signup.nickname} <span className="auth-req" aria-hidden="true">*</span></label>
-                            <input id="signup-nick" type="text" required autoComplete="username" value={formData.nickName} onInvalid={handleInvalidField} onChange={updateField('nickName')} aria-describedby="signup-nick-hint" />
+                            <input id="signup-nick" type="text" required minLength={NICK_MIN} autoComplete="username" value={formData.nickName} onInvalid={handleInvalidField} onChange={updateField('nickName')} aria-describedby="signup-nick-hint" />
                             <span id="signup-nick-hint" className="auth-hint">{c.auth.signup.nicknameHint}</span>
-                        </div>
-                        <div className="auth-field">
-                            <label htmlFor="signup-name">{t('signup.name')}</label>
-                            <input id="signup-name" type="text" autoComplete="name" value={formData.name} onChange={updateField('name')} />
                         </div>
                         <div className="auth-field">
                             <label htmlFor="signup-email">{t('signup.email')} <span className="auth-req" aria-hidden="true">*</span></label>
                             <input id="signup-email" type="email" required autoComplete="email" value={formData.email} onInvalid={handleInvalidField} onChange={updateField('email')} />
                         </div>
-                        <div className="auth-row">
-                            <div className="auth-field">
-                                <label htmlFor="signup-password">{t('signup.password')} <span className="auth-req" aria-hidden="true">*</span></label>
-                                <input id="signup-password" type="password" required autoComplete="new-password" value={formData.password} onInvalid={handleInvalidField} onChange={updateField('password')} />
+                        <div className="auth-field">
+                            <label htmlFor="signup-password">{t('signup.password')} <span className="auth-req" aria-hidden="true">*</span></label>
+                            <div className="auth-pass">
+                                <input id="signup-password" type={verPassword ? 'text' : 'password'} required minLength={PASSWORD_MIN} autoComplete="new-password" value={formData.password} onInvalid={handleInvalidField} onChange={updateField('password')} aria-describedby="signup-password-hint" />
+                                <button type="button" className="auth-pass-toggle" onClick={() => setVerPassword((v) => !v)} aria-label={t(verPassword ? 'signup.hide_password' : 'signup.show_password')} aria-pressed={verPassword}>
+                                    {verPassword ? <EyeOff size={18} aria-hidden="true" /> : <Eye size={18} aria-hidden="true" />}
+                                </button>
                             </div>
-                            <div className="auth-field">
-                                <label htmlFor="signup-confirm">{t('signup.confirm')} <span className="auth-req" aria-hidden="true">*</span></label>
-                                <input id="signup-confirm" type="password" required autoComplete="new-password" value={formData.confirmPassword} onInvalid={handleInvalidField} onChange={updateField('confirmPassword')} />
-                            </div>
+                            <span id="signup-password-hint" className="auth-hint">{t('signup.password_hint')}</span>
                         </div>
                         <button type="submit" className="lp-btn lp-btn-primario auth-submit" disabled={loading}>
                             {loading ? t('signup.button_loading') : t('signup.button')}
