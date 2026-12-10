@@ -6,7 +6,7 @@
 const EMPRESA = 'Ludopata, LLC';
 const CORREO = 'info@ludopata.org';
 
-export const ACTUALIZADO = '25 de noviembre de 2026';
+export const ACTUALIZADO = '9 de diciembre de 2026';
 
 const es = {
     terms: {
@@ -163,7 +163,7 @@ const es = {
             {
                 heading: '3. Lo que nunca hacemos',
                 body: [
-                    'No vendemos tus datos. No los compartimos con casas de apuestas, anunciantes, aseguradoras ni entidades financieras. No usamos tu información para publicidad.'
+                    'No vendemos tus datos. No los compartimos con casas de apuestas, aseguradoras ni entidades financieras. Lo que registras dentro de la app (deudas, recaídas, compromisos, formularios, mensajes y publicaciones) nunca se usa para publicidad ni se comparte con anunciantes.'
                 ]
             },
             {
@@ -176,7 +176,8 @@ const es = {
                         'Stripe: procesamiento de pagos.',
                         'OpenAI: respuestas del asistente virtual e informes de los formularios.',
                         'DeepL: traducción automática del contenido de la comunidad.',
-                        'Hostinger: alojamiento del sitio web y envío de correos.'
+                        'Hostinger: alojamiento del sitio web y envío de correos.',
+                        'Meta Platforms: medición de nuestros anuncios en Facebook e Instagram, solo en las páginas públicas del sitio (ver la sección 9).'
                     ],
                     'También podemos revelar datos si una ley u orden judicial nos obliga, o para proteger la seguridad de alguna persona.',
                     'Dentro de la app, tus registros personales (deudas, recaídas, compromisos, formularios) solo los ves tú. Tus publicaciones y comentarios los ve la comunidad. El equipo de Ludopata solo accede a tu información cuando hace falta para atenderte, moderar contenido reportado o resolver un problema técnico.'
@@ -210,7 +211,8 @@ const es = {
             {
                 heading: '9. Cookies y almacenamiento del navegador',
                 body: [
-                    'No usamos cookies de publicidad ni de analítica. Guardamos en tu navegador lo necesario para que funcione la app: tu sesión y preferencias como el idioma. La página de pago de Stripe usa sus propias cookies para procesar el pago y prevenir fraudes.'
+                    'En las páginas públicas del sitio (inicio, registro, inicio de sesión, verificación de correo y textos legales) usamos el píxel de Meta para saber si nuestros anuncios en Facebook e Instagram traen visitas y registros. Registra que visitaste esas páginas y si completaste el registro. Meta puede usar sus propias cookies y relacionarlo con tu cuenta de Facebook o Instagram. No le enviamos tu nombre, tu correo ni nada de lo que registras en la app, y el píxel no se carga dentro de la app ni cuando tienes la sesión iniciada. Puedes evitarlo bloqueando las cookies de terceros en tu navegador o desde la configuración de anuncios de tu cuenta de Meta.',
+                    'Aparte de eso, guardamos en tu navegador lo necesario para que funcione la app: tu sesión y preferencias como el idioma. La página de pago de Stripe usa sus propias cookies para procesar el pago y prevenir fraudes.'
                 ]
             },
             {

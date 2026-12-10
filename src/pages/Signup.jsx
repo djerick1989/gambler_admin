@@ -7,6 +7,7 @@ import { PublicFooter, PublicHeader } from '../components/Public/PublicShell';
 import { usePublicContent } from '../components/Public/usePublicContent';
 import LegalLinks from '../components/LegalLinks';
 import SignupSteps from './Auth/SignupSteps';
+import { trackCompleteRegistration } from '../utils/metaPixel';
 import './Auth/auth.css';
 
 /**
@@ -111,6 +112,7 @@ const Signup = () => {
         setLoading(true);
         try {
             await authService.signup(formData);
+            trackCompleteRegistration();
             sessionStorage.setItem('pendingVerificationEmail', formData.email);
             navigate('/verify-email', { state: { email: formData.email } });
         } catch (err) {

@@ -3,7 +3,7 @@
 const COMPANY = 'Ludopata, LLC';
 const EMAIL = 'info@ludopata.org';
 
-export const UPDATED = 'November 25, 2026';
+export const UPDATED = 'December 9, 2026';
 
 const en = {
     terms: {
@@ -160,7 +160,7 @@ const en = {
             {
                 heading: '3. What we never do',
                 body: [
-                    'We do not sell your data. We do not share it with betting companies, advertisers, insurers or financial institutions. We do not use your information for advertising.'
+                    'We do not sell your data. We do not share it with betting companies, insurers or financial institutions. What you record inside the app (debts, relapses, commitments, forms, messages and posts) is never used for advertising or shared with advertisers.'
                 ]
             },
             {
@@ -173,7 +173,8 @@ const en = {
                         'Stripe: payment processing.',
                         'OpenAI: virtual assistant answers and form reports.',
                         'DeepL: automatic translation of community content.',
-                        'Hostinger: website hosting and email delivery.'
+                        'Hostinger: website hosting and email delivery.',
+                        'Meta Platforms: measuring our Facebook and Instagram ads, only on the public pages of the site (see section 9).'
                     ],
                     'We may also disclose data if a law or court order requires it, or to protect someone\'s safety.',
                     'Within the app, only you can see your personal records (debts, relapses, commitments, forms). The community sees your posts and comments. The Ludopata team accesses your information only when needed to help you, moderate reported content or fix a technical problem.'
@@ -207,7 +208,8 @@ const en = {
             {
                 heading: '9. Cookies and browser storage',
                 body: [
-                    'We do not use advertising or analytics cookies. We store in your browser what the app needs to work: your session and preferences such as language. Stripe\'s checkout page uses its own cookies to process the payment and prevent fraud.'
+                    'On the public pages of the site (home, sign-up, log-in, email verification and legal pages) we use the Meta pixel to find out whether our Facebook and Instagram ads bring visits and sign-ups. It records that you visited those pages and whether you completed sign-up. Meta may use its own cookies and link this to your Facebook or Instagram account. We do not send Meta your name, your email or anything you record in the app, and the pixel is not loaded inside the app or while you are logged in. You can prevent it by blocking third-party cookies in your browser or in the ad settings of your Meta account.',
+                    'Apart from that, we store in your browser what the app needs to work: your session and preferences such as language. Stripe\'s checkout page uses its own cookies to process the payment and prevent fraud.'
                 ]
             },
             {

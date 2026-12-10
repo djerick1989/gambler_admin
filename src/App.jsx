@@ -8,6 +8,7 @@ import { HealthAgentRealtimeProvider } from './context/HealthAgentRealtimeContex
 import { NotificationProvider } from './context/NotificationContext';
 import { DialogProvider } from './context/DialogContext';
 import { useTranslation } from 'react-i18next';
+import { trackPageView } from './utils/metaPixel';
 
 
 // Cada pantalla se descarga cuando alguien la abre, no al entrar. Antes el navegador tenia que
@@ -135,6 +136,20 @@ const StaffRoute = ({ children }) => {
   return children;
 };
 
+// Envía la visita al píxel de Meta solo en páginas públicas y solo si no hay sesión iniciada.
+// Las reglas de qué se mide están en utils/metaPixel.js.
+const MetaPixelPageViews = () => {
+  const { user } = useAuth();
+  const { pathname } = useLocation();
+  const sinSesion = !localStorage.getItem('token') && !user;
+
+  React.useEffect(() => {
+    if (sinSesion) trackPageView(pathname);
+  }, [pathname, sinSesion]);
+
+  return null;
+};
+
 function App() {
   return (
     <AuthProvider>
@@ -143,6 +158,7 @@ function App() {
           <ChatProvider>
             <HealthAgentRealtimeProvider>
             <Router>
+              <MetaPixelPageViews />
               <Suspense fallback={<CargandoPantalla />}>
               <Routes>
               <Route path="/login" element={<Login />} />
