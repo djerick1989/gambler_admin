@@ -163,7 +163,7 @@ const StrategyVoters = () => {
                     <Search size={20} style={{ position: 'absolute', left: '1.1rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
                     <input 
                         type="text" 
-                        placeholder={t('common.search_voters', 'Buscar por nombre o apodo...')}
+                        placeholder={t('common.search_voters', 'Buscar por nombre de usuario...')}
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
                         style={{ 

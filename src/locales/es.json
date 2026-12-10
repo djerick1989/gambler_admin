@@ -14,7 +14,7 @@
         "news": "Noticias",
         "add": "Añadir",
         "search": "Buscar...",
-        "search_voters": "Buscar por nombre o apodo...",
+        "search_voters": "Buscar por nombre de usuario...",
         "actions": "Acciones",
         "date": "Fecha",
         "posts": "Posts",
@@ -269,7 +269,7 @@
         "validation": {
             "required": "Completa este campo.",
             "email": "Ingresa un correo electrónico válido.",
-            "nickname_min": "El apodo debe tener al menos 2 caracteres.",
+            "nickname_min": "El nombre de usuario debe tener al menos 2 caracteres.",
             "password_min": "La contraseña debe tener al menos 6 caracteres."
         },
         "errors": {
@@ -280,7 +280,7 @@
         "landing_login_cta": "Ya tengo cuenta",
         "value_points": [
             "Gratis y sin tarjeta",
-            "Participas con un apodo: nadie sabe quién eres",
+            "Participas con un nombre de usuario: nadie sabe quién eres",
             "Comunidad, plan de deudas y apoyo cuando lleguen las ganas"
         ],
         "show_password": "Mostrar contraseña",
@@ -803,7 +803,7 @@
                         {
                             "number": 18,
                             "question": "¿Puedo cambiar mis datos de perfil?",
-                            "answer": "Sí. Desde “Perfil” puedes actualizar tus datos personales, tu foto y tu apodo, que es el nombre con el que te ve el resto de la comunidad."
+                            "answer": "Sí. Desde “Perfil” puedes actualizar tus datos personales, tu foto y tu nombre de usuario, que es el nombre con el que te ve el resto de la comunidad."
                         },
                         {
                             "number": 19,
@@ -880,12 +880,12 @@
                         {
                             "number": 28,
                             "question": "¿Quién ve lo que publico en la comunidad?",
-                            "answer": "Todo lo que publicas en la comunidad es visible para las demás personas usuarias de la app, junto a tu apodo y tu foto de perfil. No publiques datos que no quieras compartir, como tu dirección, tu teléfono o información de tus cuentas."
+                            "answer": "Todo lo que publicas en la comunidad es visible para las demás personas usuarias de la app, junto a tu nombre de usuario y tu foto de perfil. No publiques datos que no quieras compartir, como tu dirección, tu teléfono o información de tus cuentas."
                         },
                         {
                             "number": 29,
                             "question": "¿Puedo participar de forma anónima?",
-                            "answer": "Tus publicaciones siempre se muestran con el apodo y la foto de tu perfil, no de forma anónima. Si prefieres no ser identificable, elige un apodo que no sea tu nombre real y una foto que no te exponga."
+                            "answer": "Tus publicaciones siempre se muestran con el nombre de usuario y la foto de tu perfil, no de forma anónima. Si prefieres no ser identificable, elige un nombre de usuario que no sea tu nombre real y una foto que no te exponga."
                         },
                         {
                             "number": 30,
@@ -1540,8 +1540,8 @@
         "vote_remove": "Quitar mi voto",
         "empty_saved": "Aún no has guardado ninguna estrategia. Guarda las que quieras tener a mano.",
         "search_empty": "No hay estrategias que coincidan con tu búsqueda.",
-        "confirm_vote_up": "¿Marcar que esta estrategia te funcionó? Tu apodo aparecerá entre quienes la votaron.",
-        "confirm_vote_down": "¿Marcar que esta estrategia no te funcionó? Tu apodo aparecerá entre quienes la votaron.",
+        "confirm_vote_up": "¿Marcar que esta estrategia te funcionó? Tu nombre de usuario aparecerá entre quienes la votaron.",
+        "confirm_vote_down": "¿Marcar que esta estrategia no te funcionó? Tu nombre de usuario aparecerá entre quienes la votaron.",
         "confirm_change_to_up": "Habías marcado que no te funcionó. ¿Cambiar tu voto a que sí te funcionó?",
         "confirm_change_to_down": "Habías marcado que te funcionó. ¿Cambiar tu voto a que no te funcionó?"
     },

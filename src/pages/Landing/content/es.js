@@ -15,7 +15,7 @@ const es = {
         subtitle: 'Ludopata reúne a personas que quieren dejar el juego y a sus familias. Ordena tus deudas, marca tus compromisos, prepárate para los momentos difíciles y habla con gente que entiende lo que vives.',
         cta: 'Crear cuenta gratis',
         secondary: 'Ya tengo cuenta',
-        notes: ['Gratis para empezar', 'Sin tarjeta', 'Participas con un apodo']
+        notes: ['Gratis para empezar', 'Sin tarjeta', 'Participas con un nombre de usuario']
     },
     mock: {
         days: 'Días sin apostar',
@@ -42,7 +42,7 @@ const es = {
     steps: {
         title: 'Cómo empezar',
         items: [
-            { title: 'Crea tu cuenta', text: 'Solo necesitas tu correo y un apodo. Es gratis.' },
+            { title: 'Crea tu cuenta', text: 'Solo necesitas tu correo y un nombre de usuario. Es gratis.' },
             { title: 'Escribe tu primer compromiso', text: 'Por qué quieres dejarlo y qué vas a hacer cuando lleguen las ganas.' },
             { title: 'Preséntate en la comunidad', text: 'Un "hola" basta. Alguien te va a responder.' }
         ]
@@ -75,7 +75,7 @@ const es = {
         title: 'Preguntas frecuentes',
         items: [
             { q: '¿Ludopata es un tratamiento?', a: 'No. Es una comunidad y un conjunto de herramientas de autoayuda. No reemplaza la atención de profesionales de la salud; si lo necesitas, te animamos a buscarla también.' },
-            { q: '¿Los demás van a saber quién soy?', a: 'En la comunidad apareces con tu apodo. Tus deudas, recaídas, compromisos y autoevaluaciones solo los ves tú.' },
+            { q: '¿Los demás van a saber quién soy?', a: 'En la comunidad apareces con tu nombre de usuario. Tus deudas, recaídas, compromisos y autoevaluaciones solo los ves tú.' },
             { q: '¿Puedo unirme si quien apuesta es alguien de mi familia?', a: 'Sí. Ludopata también es para familiares y amigos que quieren entender lo que pasa y saber cómo acompañar.' },
             { q: '¿Cuánto cuesta?', a: 'Puedes usar Ludopata gratis. Premium cuesta $5 al mes, o menos si eliges un plan más largo. No necesitas tarjeta para crear tu cuenta.' },
             { q: '¿Puedo cancelar Premium?', a: 'Sí, cuando quieras y desde la propia app. No se te vuelve a cobrar y conservas Premium hasta que termine el periodo que pagaste.' },
@@ -96,11 +96,11 @@ const es = {
         signup: {
             title: 'Así empiezas',
             steps: [
-                { title: 'Crea tu cuenta', text: 'Tu correo, un apodo y una contraseña.' },
+                { title: 'Crea tu cuenta', text: 'Tu correo, un nombre de usuario y una contraseña.' },
                 { title: 'Confirma tu correo', text: 'Te enviamos un código para verificarlo.' },
                 { title: 'Escribe tu primer compromiso', text: 'Y preséntate en la comunidad cuando quieras.' }
             ],
-            nickname: 'Apodo',
+            nickname: 'Nombre de usuario',
             nicknameHint: 'Así te verán en la comunidad.'
         }
     },

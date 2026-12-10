@@ -134,7 +134,7 @@ const es = {
                 heading: '1. Qué datos recogemos',
                 body: [
                     [
-                        'Datos de la cuenta: nombre, apodo, correo electrónico, género, idioma y contraseña (guardada de forma cifrada, nunca en texto plano).',
+                        'Datos de la cuenta: nombre, nombre de usuario, correo electrónico, género, idioma y contraseña (guardada de forma cifrada, nunca en texto plano).',
                         'Perfil: tu foto y la información que decidas añadir.',
                         'Contenido que publicas: publicaciones, comentarios, historias, fotos, videos, votos y mensajes de chat.',
                         'Información de autoayuda que tú registras: juegos que te afectan, motivos y compromisos, recaídas, deudas y pagos, estrategias, respuestas a formularios de autoevaluación y conversaciones con el asistente virtual o con nuestro equipo. Puede incluir información sobre tu salud y tu situación económica: solo la registras si quieres y solo la usamos para prestarte el servicio.',
