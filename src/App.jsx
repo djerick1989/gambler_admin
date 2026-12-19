@@ -8,7 +8,8 @@ import { HealthAgentRealtimeProvider } from './context/HealthAgentRealtimeContex
 import { NotificationProvider } from './context/NotificationContext';
 import { DialogProvider } from './context/DialogContext';
 import { useTranslation } from 'react-i18next';
-import { trackPageView } from './utils/metaPixel';
+import { trackPageView as metaPageView } from './utils/metaPixel';
+import { trackPageView as googlePageView } from './utils/googleTag';
 
 
 // Cada pantalla se descarga cuando alguien la abre, no al entrar. Antes el navegador tenia que
@@ -136,15 +137,17 @@ const StaffRoute = ({ children }) => {
   return children;
 };
 
-// Envía la visita al píxel de Meta solo en páginas públicas y solo si no hay sesión iniciada.
-// Las reglas de qué se mide están en utils/metaPixel.js.
-const MetaPixelPageViews = () => {
+// Envía la visita al píxel de Meta y a Google Analytics solo en páginas públicas y solo si no hay
+// sesión iniciada. Las reglas de qué se mide están en utils/metaPixel.js y utils/googleTag.js.
+const PublicPageViews = () => {
   const { user } = useAuth();
   const { pathname } = useLocation();
   const sinSesion = !localStorage.getItem('token') && !user;
 
   React.useEffect(() => {
-    if (sinSesion) trackPageView(pathname);
+    if (!sinSesion) return;
+    metaPageView(pathname);
+    googlePageView(pathname);
   }, [pathname, sinSesion]);
 
   return null;
@@ -158,7 +161,7 @@ function App() {
           <ChatProvider>
             <HealthAgentRealtimeProvider>
             <Router>
-              <MetaPixelPageViews />
+              <PublicPageViews />
               <Suspense fallback={<CargandoPantalla />}>
               <Routes>
               <Route path="/login" element={<Login />} />

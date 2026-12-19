@@ -8,6 +8,7 @@ import { usePublicContent } from '../components/Public/usePublicContent';
 import LegalLinks from '../components/LegalLinks';
 import SignupSteps from './Auth/SignupSteps';
 import { trackCompleteRegistration } from '../utils/metaPixel';
+import { trackSignUp } from '../utils/googleTag';
 import './Auth/auth.css';
 
 /**
@@ -133,6 +134,7 @@ const Signup = () => {
             // esperando el campo de confirmación, así que se envía la misma.
             await authService.signup({ ...formData, confirmPassword: formData.password });
             trackCompleteRegistration();
+            trackSignUp();
             sessionStorage.setItem('pendingVerificationEmail', formData.email);
             navigate('/verify-email', { state: { email: formData.email } });
         } catch (err) {

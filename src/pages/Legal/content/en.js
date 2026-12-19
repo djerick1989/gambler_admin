@@ -3,7 +3,7 @@
 const COMPANY = 'Ludopata, LLC';
 const EMAIL = 'info@ludopata.org';
 
-export const UPDATED = 'December 9, 2026';
+export const UPDATED = 'December 19, 2026';
 
 const en = {
     terms: {
@@ -174,7 +174,8 @@ const en = {
                         'OpenAI: virtual assistant answers and form reports.',
                         'DeepL: automatic translation of community content.',
                         'Hostinger: website hosting and email delivery.',
-                        'Meta Platforms: measuring our Facebook and Instagram ads, only on the public pages of the site (see section 9).'
+                        'Meta Platforms: measuring our Facebook and Instagram ads, only on the public pages of the site (see section 9).',
+                        'Google: measuring visits and our YouTube and Google ads (Google Analytics), only on the public pages of the site (see section 9).'
                     ],
                     'We may also disclose data if a law or court order requires it, or to protect someone\'s safety.',
                     'Within the app, only you can see your personal records (debts, relapses, commitments, forms). The community sees your posts and comments. The Ludopata team accesses your information only when needed to help you, moderate reported content or fix a technical problem.'
@@ -209,6 +210,7 @@ const en = {
                 heading: '9. Cookies and browser storage',
                 body: [
                     'On the public pages of the site (home, sign-up, log-in, email verification and legal pages) we use the Meta pixel to find out whether our Facebook and Instagram ads bring visits and sign-ups. It records that you visited those pages and whether you completed sign-up. Meta may use its own cookies and link this to your Facebook or Instagram account. We do not send Meta your name, your email or anything you record in the app, and the pixel is not loaded inside the app or while you are logged in. You can prevent it by blocking third-party cookies in your browser or in the ad settings of your Meta account.',
+                    'On those same public pages we use Google Analytics to count visits and find out whether our YouTube and Google ads bring sign-ups. It records which page you visited, which campaign you came from and whether you completed sign-up, using Google Analytics\' own cookies. We have turned off personalized advertising and Google Signals, so this data is not used to show you ads. As with Meta, we do not send your name, your email or anything you record in the app, and it is not loaded inside the app or while you are logged in. You can prevent it by blocking cookies in your browser or with the Google Analytics opt-out browser add-on.',
                     'Apart from that, we store in your browser what the app needs to work: your session and preferences such as language. Stripe\'s checkout page uses its own cookies to process the payment and prevent fraud.'
                 ]
             },
