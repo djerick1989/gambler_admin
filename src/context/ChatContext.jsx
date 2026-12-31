@@ -28,8 +28,12 @@ export const ChatProvider = ({ children }) => {
     // Calculate total unread count
     const totalUnreadCount = Object.values(unreadCounts).reduce((acc, count) => acc + count, 0);
 
+    const markChatSeenRef = useRef(null);
+
     // Mark chat as read
     const markAsRead = useCallback((chatId) => {
+        // markChatSeenOnServer se declara más abajo; el ref evita depender del orden.
+        markChatSeenRef.current?.(chatId);
         setUnreadCounts(prev => {
             if (!prev[chatId]) return prev;
             const newCounts = { ...prev };
@@ -190,6 +194,39 @@ export const ChatProvider = ({ children }) => {
             console.error('Error joining chat:', err);
         }
     }, []);
+
+    // Le avisa al servidor que el usuario ya se enteró de los mensajes de un chat, para que no le
+    // mande correo por algo que vio en la app. Agrupa avisos seguidos: como mucho uno cada 15 s por
+    // chat, y si llegan más mensajes en ese lapso se manda uno al final para cubrirlos.
+    const seenSentAtRef = useRef({});
+    const seenTimersRef = useRef({});
+    const markChatSeenOnServer = useCallback((chatId) => {
+        const normalizedChatId = normalizeChatId(chatId);
+        if (!normalizedChatId) return;
+
+        const send = async () => {
+            delete seenTimersRef.current[normalizedChatId];
+            const hub = connectionRef.current;
+            if (!hub || hub.state !== signalR.HubConnectionState.Connected) return;
+            seenSentAtRef.current[normalizedChatId] = Date.now();
+            try {
+                await hub.invoke('MarkChatSeen', normalizedChatId);
+            } catch (err) {
+                console.error('Error marking chat as seen:', err);
+            }
+        };
+
+        const wait = 15000 - (Date.now() - (seenSentAtRef.current[normalizedChatId] || 0));
+        if (wait <= 0) {
+            send();
+        } else if (!seenTimersRef.current[normalizedChatId]) {
+            seenTimersRef.current[normalizedChatId] = setTimeout(send, wait);
+        }
+    }, []);
+
+    useEffect(() => {
+        markChatSeenRef.current = markChatSeenOnServer;
+    }, [markChatSeenOnServer]);
 
     const joinKnownChats = useCallback(async (chatList) => {
         if (!Array.isArray(chatList) || chatList.length === 0) return;
@@ -368,6 +405,12 @@ export const ChatProvider = ({ children }) => {
                     playNotificationSound();
                 }
 
+                // Con la pestaña visible el usuario ve el chat o el aviso en pantalla: ya se enteró,
+                // así que el servidor no tiene que mandarle correo por este mensaje.
+                if (senderId !== currentUserId && document.visibilityState === 'visible') {
+                    markChatSeenOnServer(messageChatId);
+                }
+
                 setChats(prev => {
                     const exists = prev.some(c => normalizeChatId(c.chatsId) === messageChatId);
                     if (!exists) {
@@ -423,7 +466,23 @@ export const ChatProvider = ({ children }) => {
         return () => {
             // No detenemos la conexión aquí en desarrollo para evitar cortes por re-renders
         };
-    }, [joinKnownChats, playNotificationSound, refreshChats, user]);
+    }, [joinKnownChats, markChatSeenOnServer, playNotificationSound, refreshChats, user]);
+
+    // Si llegaron mensajes con la pestaña oculta, al volver a ella el usuario ve los avisos de no
+    // leídos: se marcan esos chats como vistos para que no le llegue correo.
+    const unreadCountsRef = useRef(unreadCounts);
+    useEffect(() => {
+        unreadCountsRef.current = unreadCounts;
+    }, [unreadCounts]);
+
+    useEffect(() => {
+        const onVisible = () => {
+            if (document.visibilityState !== 'visible') return;
+            Object.keys(unreadCountsRef.current).forEach(chatId => markChatSeenOnServer(chatId));
+        };
+        document.addEventListener('visibilitychange', onVisible);
+        return () => document.removeEventListener('visibilitychange', onVisible);
+    }, [markChatSeenOnServer]);
 
     const joinChat = useCallback(async (chatId) => {
         await invokeJoinChat(chatId);
